@@ -1,0 +1,14 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporales de Office y editores
+~$*
+*.tmp
+*.bak
+*.swp
+
+# Configuración local de editores
+.vscode/
+.idea/
