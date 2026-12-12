@@ -15,7 +15,7 @@
 
 | ID | Stakeholder | Necesidad | Prioridad | Justificación | Fuente |
 |---|---|---|---|---|---|
-| NE-01 | ST-01 | Que el cloro residual libre se mantenga en el rango sanitario aunque varíe el caudal que ingresa al reservorio. | Alta | Evita la subcloración y la sobrecloración cuando cambia el caudal; el mínimo sanitario es 0.5 mg/L. | [1], [3] |
+| NE-01 | ST-01 | Que el cloro residual libre se mantenga en el rango sanitario aunque varíe el caudal que ingresa al reservorio. | Alta | Evita la subcloración y la sobrecloración cuando cambia el caudal; el mínimo sanitario es 0.5 mg/L, mientras que el máximo es de 1.0 mg/L. | [1], [3] |
 | NE-02 | ST-01 | Enterarse a tiempo, en el reservorio y a distancia, cuando el nivel está bajo, el cloro sale de rango o ingresa agua turbia. | Alta | Permite intervenir antes de que se afecte el suministro o la calidad del agua. | [1], [3] |
 | NE-03 | ST-02 | Disponer de agua segura para consumo humano, sin turbidez excesiva ni olor o sabor fuerte a cloro. | Alta | Protege la salud de las familias y evita el rechazo del agua clorada; turbidez máxima 5 UNT. | [1], [3] |
 | NE-04 | ST-03 | Conocer el consumo de agua y el gasto de insumo de cloro para planificar compras y mantenimiento. | Media | La JASS administra el servicio con sus propios recursos; planificar evita quedarse sin cloro. | [2], [3] |
