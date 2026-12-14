@@ -3,21 +3,9 @@ package JASS_C3_Contexto {
            Fuentes: 01_documentacion/Ficha_Definición_Sistema.md
                     04_system_context/01_flujos_contexto.csv */
 
-    // 1. Sistema de Interés (SoI): unidad única indivisible (Caja Negra)
-    part def JASSCloroCPS {
-        doc /* Sistema ciberfísico de cloración automatizada y supervisión de
-               calidad de agua potable rural. No se descompone su interior. */
-    }
-
-
-    // 2. Actores humanos e institucionales externos (sincronizados con C1)
-
-    part def <'ST-01'> OperadorJASS;
-    part def <'ST-02'> UsuarioCaserio;
-    part def <'ST-03'> ConsejoDirectivoJASS;
-    part def <'ST-04'> CentroSalud;
-    part def <'ST-05'> AreaTecnicaMunicipal;
-    part def <'ST-06'> PersonalSoporte;
+    // 1-2. Sistema de Interés y stakeholders: se reutilizan los de C1
+    //      (JASSCloroCPS y ST-01 a ST-06) para mantener la trazabilidad.
+    private import JASS_C1_Necesidades::*;
 
 
     // 3. Entidades físicas, insumos e infraestructura externa (Ficha Sec. 4)
