@@ -1,0 +1,79 @@
+package JASS_C4_MoE {
+    doc /* C4 - Medidas de efectividad (MoE) de JASS-Cloro-CPS (Caja Negra).
+           Matriz: 05_moe/04_medidas_efectividad.csv y 05_moe/Matriz_MoE.md */
+
+    private import JASS_C1_Necesidades::*;
+    private import ScalarValues::Real;
+
+    // Sistema evaluado: el mismo sistema de C1, sin descomponer, con sus MoE
+    // como atributos observables desde fuera.
+    part def JASSCloroCPS_Efectividad :> JASSCloroCPS {
+        attribute <'MOE-01'> pctMuestrasCloroMinimo : Real {
+            doc /* Muestras con cloro residual libre >= 0.5 mg/L. Unidad: %. Criterio: >= 90 %. NE-01. */
+        }
+        attribute <'MOE-02'> pctTiempoCloroEnBanda : Real {
+            doc /* Tiempo con cloro residual libre entre 0.5 y 1.0 mg/L. Unidad: %. Criterio: >= 90 %. NE-03. */
+        }
+        attribute <'MOE-03'> pctAguaTurbiaDesviada : Real {
+            doc /* Ingresos con turbidez > 5 UNT desviados del reservorio. Unidad: %. Criterio: 100 % de los eventos dentro de la autonomía (SUP-02). NE-03. */
+        }
+        attribute <'MOE-04'> minAvisoOperador : Real {
+            doc /* Tiempo entre un evento crítico (cloro < 0.5 o > 1.0 mg/L, turbidez > 5 UNT o nivel bajo del reservorio) y el aviso al operador. Unidad: min. Criterio: <= 1 min. NE-02. */
+        }
+        attribute <'MOE-05'> pctDifGastoCloro : Real {
+            doc /* Diferencia absoluta entre el gasto de cloro reportado y el real. Unidad: %. Criterio: <= 10 %. NE-04. */
+        }
+        attribute <'MOE-06'> pctDiasRegistroCompleto : Real {
+            doc /* Días con registro histórico completo y consultable. Unidad: %. Criterio: >= 95 %. NE-05. */
+        }
+        attribute <'MOE-07'> hAntiguedadIndicadores : Real {
+            doc /* Antigüedad máxima de los indicadores que consulta la ATM. Unidad: h. Criterio: <= 24 h. NE-06. */
+        }
+        attribute <'MOE-08'> pctRegistrosConservados : Real {
+            doc /* Registros conservados y sincronizados tras una interrupción. Unidad: %. Criterio: >= 99 % dentro de la autonomía (SUP-02, SUP-03). NE-07. */
+        }
+    }
+
+    // Criterios de aceptación: cada MoE debe cumplir su valor objetivo.
+    requirement def CriterioMoE {
+        subject sistema : JASSCloroCPS_Efectividad;
+    }
+
+    requirement <'CA-01'> criterioMoe01 : CriterioMoE {
+        doc /* MOE-01 >= 90 % */
+        require constraint { sistema.pctMuestrasCloroMinimo >= 90.0 }
+    }
+    requirement <'CA-02'> criterioMoe02 : CriterioMoE {
+        doc /* MOE-02 >= 90 % */
+        require constraint { sistema.pctTiempoCloroEnBanda >= 90.0 }
+    }
+    requirement <'CA-03'> criterioMoe03 : CriterioMoE {
+        doc /* MOE-03 = 100 % (eventos dentro de la autonomía) */
+        require constraint { sistema.pctAguaTurbiaDesviada >= 100.0 }
+    }
+    requirement <'CA-04'> criterioMoe04 : CriterioMoE {
+        doc /* MOE-04 <= 1 min */
+        require constraint { sistema.minAvisoOperador <= 1.0 }
+    }
+    requirement <'CA-05'> criterioMoe05 : CriterioMoE {
+        doc /* MOE-05 <= 10 % */
+        require constraint { sistema.pctDifGastoCloro <= 10.0 }
+    }
+    requirement <'CA-06'> criterioMoe06 : CriterioMoE {
+        doc /* MOE-06 >= 95 % */
+        require constraint { sistema.pctDiasRegistroCompleto >= 95.0 }
+    }
+    requirement <'CA-07'> criterioMoe07 : CriterioMoE {
+        doc /* MOE-07 <= 24 h */
+        require constraint { sistema.hAntiguedadIndicadores <= 24.0 }
+    }
+    requirement <'CA-08'> criterioMoe08 : CriterioMoE {
+        doc /* MOE-08 >= 99 % (interrupciones dentro de la autonomía) */
+        require constraint { sistema.pctRegistrosConservados >= 99.0 }
+    }
+
+    // Vista de las MoE (exportar a 08_exportaciones/C4_Vista_MoE.png)
+    view VistaMoE {
+        expose JASSCloroCPS_Efectividad;
+    }
+}
