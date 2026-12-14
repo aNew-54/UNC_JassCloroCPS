@@ -4,6 +4,7 @@ package JASS_C4_MoE {
 
     private import JASS_C1_Necesidades::*;
     private import ScalarValues::Real;
+    private import JASS_C2_CasosUso::*;
 
     // Sistema evaluado: el mismo sistema de C1, sin descomponer, con sus MoE
     // como atributos observables desde fuera.
@@ -71,6 +72,56 @@ package JASS_C4_MoE {
         doc /* MOE-08 >= 99 % (interrupciones dentro de la autonomía) */
         require constraint { sistema.pctRegistrosConservados >= 99.0 }
     }
+
+    // ===== Trazabilidad (06_trazabilidad/Matriz_Trazabilidad.md) =====
+
+    // Criterio de MoE -> necesidad que evalúa
+    dependency from criterioMoe01 to cloroEnRango;
+    dependency from criterioMoe02 to aguaSegura;
+    dependency from criterioMoe03 to aguaSegura;
+    dependency from criterioMoe04 to avisoOportuno;
+    dependency from criterioMoe05 to consumoYGastoCloro;
+    dependency from criterioMoe06 to registrosTrazables;
+    dependency from criterioMoe07 to indicadoresConsolidados;
+    dependency from criterioMoe08 to continuidadSinPerdida;
+
+    // Caso de uso (C2) -> necesidad que satisface (C1)
+    dependency from DosificarCloroSegunCaudal to cloroEnRango;
+    dependency from DosificarCloroSegunCaudal to aguaSegura;
+    dependency from DesviarAguaTurbia to aguaSegura;
+    dependency from GestionarAlertasCriticas to avisoOportuno;
+    dependency from GestionarAlertasCriticas to registrosTrazables;
+    dependency from ConsultarEstadoReservorio to avisoOportuno;
+    dependency from ConsultarConsumoYGastoCloro to consumoYGastoCloro;
+    dependency from MonitorearCumplimientoSanitario to registrosTrazables;
+    dependency from MonitorearCumplimientoSanitario to indicadoresConsolidados;
+    dependency from GestionarContinuidadOperativa to continuidadSinPerdida;
+
+    // Flujo de contexto (C3) -> necesidad que atiende (C1)
+    dependency from JASS_C3_Contexto::contextoJASS::fl01_ingresoAguaCruda to cloroEnRango;
+    dependency from JASS_C3_Contexto::contextoJASS::fl01_ingresoAguaCruda to avisoOportuno;
+    dependency from JASS_C3_Contexto::contextoJASS::fl02_suministroCloro to cloroEnRango;
+    dependency from JASS_C3_Contexto::contextoJASS::fl02_suministroCloro to consumoYGastoCloro;
+    dependency from JASS_C3_Contexto::contextoJASS::fl03_entregaAguaClorada to cloroEnRango;
+    dependency from JASS_C3_Contexto::contextoJASS::fl03_entregaAguaClorada to aguaSegura;
+    dependency from JASS_C3_Contexto::contextoJASS::fl04_distribucionUsuarios to aguaSegura;
+    dependency from JASS_C3_Contexto::contextoJASS::fl05_energiaSolar to continuidadSinPerdida;
+    dependency from JASS_C3_Contexto::contextoJASS::fl06_accionesOperador to cloroEnRango;
+    dependency from JASS_C3_Contexto::contextoJASS::fl06_accionesOperador to avisoOportuno;
+    dependency from JASS_C3_Contexto::contextoJASS::fl07_consultaConsejo to consumoYGastoCloro;
+    dependency from JASS_C3_Contexto::contextoJASS::fl08_consultaSalud to registrosTrazables;
+    dependency from JASS_C3_Contexto::contextoJASS::fl09_consultaATM to indicadoresConsolidados;
+    dependency from JASS_C3_Contexto::contextoJASS::fl10_consultaSoporte to continuidadSinPerdida;
+    dependency from JASS_C3_Contexto::contextoJASS::fl11_alertasYEstadoOperador to avisoOportuno;
+    dependency from JASS_C3_Contexto::contextoJASS::fl12_reportesConsejo to consumoYGastoCloro;
+    dependency from JASS_C3_Contexto::contextoJASS::fl13_avisosEHistoricosSalud to registrosTrazables;
+    dependency from JASS_C3_Contexto::contextoJASS::fl14_indicadoresATM to indicadoresConsolidados;
+    dependency from JASS_C3_Contexto::contextoJASS::fl15_diagnosticoSoporte to continuidadSinPerdida;
+    dependency from JASS_C3_Contexto::contextoJASS::fl16a_transmisionDatos to avisoOportuno;
+    dependency from JASS_C3_Contexto::contextoJASS::fl16a_transmisionDatos to registrosTrazables;
+    dependency from JASS_C3_Contexto::contextoJASS::fl16a_transmisionDatos to indicadoresConsolidados;
+    dependency from JASS_C3_Contexto::contextoJASS::fl16a_transmisionDatos to continuidadSinPerdida;
+    dependency from JASS_C3_Contexto::contextoJASS::fl16b_confirmacionEnlace to continuidadSinPerdida;
 
     // Vista de las MoE (exportar a 08_exportaciones/C4_Vista_MoE.png)
     view VistaMoE {
