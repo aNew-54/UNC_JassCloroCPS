@@ -10,16 +10,16 @@ package JASS_C4_MoE {
     // como atributos observables desde fuera.
     part def JASSCloroCPS_Efectividad :> JASSCloroCPS {
         attribute <'MOE-01'> pctMuestrasCloroMinimo : Real {
-            doc /* Muestras con cloro residual libre >= 0.5 mg/L. Unidad: %. Criterio: >= 90 %. NE-01. */
+            doc /* Muestras con cloro residual libre >= 0.5 mg/L. Unidad: %. Criterio: 100 % de las muestras del mes. NE-01. */
         }
         attribute <'MOE-02'> pctTiempoCloroEnBanda : Real {
-            doc /* Tiempo con cloro residual libre entre 0.5 y 1.0 mg/L. Unidad: %. Criterio: >= 90 %. NE-03. */
+            doc /* Tiempo con cloro residual libre >= 0.5 mg/L (piso sanitario) y <= 1.0 mg/L (aceptabilidad). Unidad: %. Criterio: 100 % para el piso >= 0.5 mg/L (techo <= 1.0 mg/L: criterio por acordar). NE-03. */
         }
         attribute <'MOE-03'> pctAguaTurbiaDesviada : Real {
             doc /* Ingresos con turbidez > 5 UNT desviados del reservorio. Unidad: %. Criterio: 100 % de los eventos dentro de la autonomía (SUP-02). NE-03. */
         }
         attribute <'MOE-04'> minAvisoOperador : Real {
-            doc /* Tiempo entre un evento crítico (cloro < 0.5 o > 1.0 mg/L, turbidez > 5 UNT o nivel bajo del reservorio) y el aviso al operador. Unidad: min. Criterio: <= 1 min. NE-02. */
+            doc /* Tiempo entre un evento crítico (cloro < 0.5 o > 1.0 mg/L, turbidez > 5 UNT o nivel bajo del reservorio) y el aviso al operador. Unidad: min. Criterio: <= 1 min en el 100 % de los eventos críticos, sin excepciones. NE-02. */
         }
         attribute <'MOE-05'> pctDifGastoCloro : Real {
             doc /* Diferencia absoluta entre el gasto de cloro reportado y el real. Unidad: %. Criterio: <= 10 %. NE-04. */
@@ -33,6 +33,9 @@ package JASS_C4_MoE {
         attribute <'MOE-08'> pctRegistrosConservados : Real {
             doc /* Registros conservados y sincronizados tras una interrupción. Unidad: %. Criterio: >= 99 % dentro de la autonomía (SUP-02, SUP-03). NE-07. */
         }
+        attribute <'MOE-09'> pctEventosCriticosDetectados : Real {
+            doc /* Eventos críticos detectados y avisados (cero falsos negativos). Unidad: %. Criterio: 100 %. La tasa de falsos positivos y la precisión de los sensores quedan como MoP para Caja Blanca. NE-02. */
+        }
     }
 
     // Criterios de aceptación: cada MoE debe cumplir su valor objetivo.
@@ -41,19 +44,19 @@ package JASS_C4_MoE {
     }
 
     requirement <'CA-01'> criterioMoe01 : CriterioMoE {
-        doc /* MOE-01 >= 90 % */
-        require constraint { sistema.pctMuestrasCloroMinimo >= 90.0 }
+        doc /* MOE-01 = 100 % */
+        require constraint { sistema.pctMuestrasCloroMinimo >= 100.0 }
     }
     requirement <'CA-02'> criterioMoe02 : CriterioMoE {
-        doc /* MOE-02 >= 90 % */
-        require constraint { sistema.pctTiempoCloroEnBanda >= 90.0 }
+        doc /* MOE-02 = 100 % (piso >= 0.5 mg/L; techo <= 1.0 mg/L por acordar) */
+        require constraint { sistema.pctTiempoCloroEnBanda >= 100.0 }
     }
     requirement <'CA-03'> criterioMoe03 : CriterioMoE {
         doc /* MOE-03 = 100 % (eventos dentro de la autonomía) */
         require constraint { sistema.pctAguaTurbiaDesviada >= 100.0 }
     }
     requirement <'CA-04'> criterioMoe04 : CriterioMoE {
-        doc /* MOE-04 <= 1 min */
+        doc /* MOE-04 <= 1 min (100 % de los eventos críticos, sin excepciones) */
         require constraint { sistema.minAvisoOperador <= 1.0 }
     }
     requirement <'CA-05'> criterioMoe05 : CriterioMoE {
@@ -72,6 +75,10 @@ package JASS_C4_MoE {
         doc /* MOE-08 >= 99 % (interrupciones dentro de la autonomía) */
         require constraint { sistema.pctRegistrosConservados >= 99.0 }
     }
+    requirement <'CA-09'> criterioMoe09 : CriterioMoE {
+        doc /* MOE-09 = 100 % (cero falsos negativos) */
+        require constraint { sistema.pctEventosCriticosDetectados >= 100.0 }
+    }
 
     // ===== Trazabilidad (06_trazabilidad/Matriz_Trazabilidad.md) =====
 
@@ -84,6 +91,7 @@ package JASS_C4_MoE {
     dependency from criterioMoe06 to registrosTrazables;
     dependency from criterioMoe07 to indicadoresConsolidados;
     dependency from criterioMoe08 to continuidadSinPerdida;
+    dependency from criterioMoe09 to avisoOportuno;
 
     // Caso de uso (C2) -> necesidad que satisface (C1)
     dependency from DosificarCloroSegunCaudal to cloroEnRango;
