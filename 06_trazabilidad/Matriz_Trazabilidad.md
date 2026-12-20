@@ -9,7 +9,7 @@ Une los cuatro artefactos: stakeholders y necesidades (C1), casos de uso (C2), i
 | Stakeholder | Necesidad | Caso de uso | Interacción externa | MoE |
 |---|---|---|---|---|
 | ST-01 | NE-01 | UC-01 | FL-01, FL-02, FL-03, FL-06 | MOE-01 |
-| ST-01 | NE-02 | UC-03, UC-04 | FL-11, FL-16A | MOE-04 |
+| ST-01 | NE-02 | UC-03, UC-04 | FL-11, FL-16A | MOE-04, MOE-09 |
 | ST-02 | NE-03 | UC-01, UC-02 | FL-03, FL-04 | MOE-02, MOE-03 |
 | ST-03 | NE-04 | UC-05 | FL-02, FL-07, FL-12 | MOE-05 |
 | ST-04 | NE-05 | UC-03, UC-06 | FL-08, FL-13, FL-16A | MOE-06 |
@@ -19,7 +19,7 @@ Une los cuatro artefactos: stakeholders y necesidades (C1), casos de uso (C2), i
 ## Justificación de cada relación
 
 - **NE-01 (ST-01):** El operador necesita el cloro en rango (NE-01); UC-01 ajusta la cloración con el agua cruda (FL-01) y el cloro (FL-02) que entran, entrega agua clorada (FL-03) y recibe las recargas del operador (FL-06). MOE-01 mide el cumplimiento del mínimo sanitario.
-- **NE-02 (ST-01):** El operador necesita enterarse a tiempo (NE-02); UC-03 emite alertas y UC-04 le muestra el estado. Le llegan por FL-11 y, a distancia, por FL-16A. MOE-04 mide cuánto tarda el aviso.
+- **NE-02 (ST-01):** El operador necesita enterarse a tiempo (NE-02); UC-03 emite alertas y UC-04 le muestra el estado. Le llegan por FL-11 y, a distancia, por FL-16A. MOE-04 mide cuánto tarda el aviso y MOE-09 verifica la detección y aviso sin falsos negativos.
 - **NE-03 (ST-02):** Los usuarios necesitan agua segura (NE-03). No interactúan con el sistema: la reciben por la red (FL-04) gracias a UC-01 (cloro en banda) y UC-02 (agua turbia desviada). MOE-02 y MOE-03 miden ambos resultados.
 - **NE-04 (ST-03):** El consejo necesita conocer consumo y gasto de cloro (NE-04); lo pide (FL-07) y recibe el reporte (FL-12) en UC-05, que se basa en el cloro dosificado (FL-02). MOE-05 mide la exactitud del gasto reportado.
 - **NE-05 (ST-04):** El Centro de Salud necesita registros trazables y avisos (NE-05); recibe avisos en UC-03 y consulta históricos en UC-06 por FL-08, FL-13 y FL-16A. MOE-06 mide la completitud del registro.
