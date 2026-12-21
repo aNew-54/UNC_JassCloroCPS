@@ -7,7 +7,7 @@ Cada MoE evalúa, desde fuera del sistema, si se logra el resultado que espera u
 | ID | Medida de efectividad | Unidad | Criterio objetivo | Necesidad | Stakeholder | Casos de uso |
 |---|---|---|---|---|---|---|
 | MOE-01 | Muestras con cloro residual libre ≥ 0.5 mg/L | % | 100 % de las muestras del mes | NE-01 | ST-01 | UC-01 |
-| MOE-02 | Tiempo con cloro residual libre dentro de 0.5–1.0 mg/L | % | 100 % para el piso ≥ 0.5 mg/L (techo ≤ 1.0 mg/L: criterio por acordar en el issue) | NE-03 | ST-02 | UC-01, UC-02 |
+| MOE-02 | Tiempo con cloro residual libre dentro de 0.5–1.0 mg/L | % | 100 % evaluado en el mínimo sanitario (≥ 0.5 mg/L); límite máximo (≤ 1.0 mg/L) por aceptabilidad | NE-03 | ST-02 | UC-01, UC-02 |
 | MOE-03 | Ingresos de agua con turbidez > 5 UNT desviados del reservorio | % | 100 % de los eventos, dentro de la autonomía (SUP-02) | NE-03 | ST-02 | UC-02 |
 | MOE-04 | Tiempo entre un evento crítico y el aviso al operador | min | ≤ 1 min en el 100 % de los eventos críticos, sin excepciones | NE-02 | ST-01 | UC-03, UC-04 |
 | MOE-05 | Diferencia entre el gasto de cloro reportado y el real | % | ≤ ±10 % | NE-04 | ST-03 | UC-05 |
@@ -21,7 +21,7 @@ Cada MoE evalúa, desde fuera del sistema, si se logra el resultado que espera u
 ## Justificación
 
 - **MOE-01:** el mínimo sanitario es 0.5 mg/L de cloro residual libre. Aunque el reglamento tolera hasta 10 % de incumplimiento en la vigilancia (mínimo 90 % de las muestras) [1], el sistema no admite incumplimientos por tratarse de salud pública; la organización comunal debe desinfectar con cloro antes de distribuir [7].
-- **MOE-02:** complementa a MOE-01. MOE-01 verifica el mínimo sanitario por muestreo; MOE-02 controla la estabilidad continua dentro de la banda. Bajo 0.5 mg/L el agua es insegura [1], por lo que el piso sanitario se exige al 100 % del tiempo. Sobre 1.0 mg/L el criterio es por aceptabilidad (olor y sabor) [3], no por salud; su porcentaje objetivo queda sujeto a acuerdo del equipo en el issue.
+- **MOE-02:** complementa a MOE-01. MOE-01 verifica el mínimo sanitario por muestreo; MOE-02 controla la estabilidad continua dentro de la banda. Bajo 0.5 mg/L el agua es insegura [1], por lo que el 100 % se evalúa en el piso sanitario. Sobre 1.0 mg/L no implica riesgo de toxicidad, pero afecta la aceptabilidad por olor y sabor [3], por lo que se mantiene como límite operativo superior deseable.
 - **MOE-03:** 5 UNT es un límite máximo, no un promedio [1], y el agua turbia reduce la eficacia del cloro [3]. Se mantiene el 100 %, pero acotado a los eventos que ocurren mientras el sistema opera dentro de su autonomía energética (SUP-02).
 - **MOE-04:** el monitoreo operativo solo es útil si permite tomar acciones correctivas a tiempo [8], y el control del cloro residual es una obligación que la organización comunal no puede delegar [7]. Un minuto deja al operador margen para actuar antes de que el agua fuera de rango llegue a la red; se exige en el 100 % de los eventos críticos, sin excepciones.
 - **MOE-05:** la compra de cloro es uno de los principales costos de operación que debe cubrir la cuota familiar [6]; la JASS administra el servicio con sus propios recursos [2] y la dosis depende del consumo [3]. Un error mayor a ±10 % puede dejarla sin insumo.

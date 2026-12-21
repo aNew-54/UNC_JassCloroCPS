@@ -58,7 +58,7 @@ Archivos: [`04_system_context/`](04_system_context/) · Modelo: [`07_sysml/C3_co
 | ID | Medida de efectividad | Criterio | Necesidad |
 |---|---|---|---|
 | MOE-01 | Muestras con cloro residual libre ≥ 0.5 mg/L | 100 % de las muestras del mes | NE-01 |
-| MOE-02 | Tiempo con cloro residual libre en 0.5–1.0 mg/L | 100 % para el piso ≥ 0.5 mg/L (techo ≤ 1.0 mg/L: criterio por acordar en el issue) | NE-03 |
+| MOE-02 | Tiempo con cloro residual libre en 0.5–1.0 mg/L | 100 % en el mínimo (≥ 0.5 mg/L); máximo (≤ 1.0 mg/L) por aceptabilidad | NE-03 |
 | MOE-03 | Ingresos con turbidez > 5 UNT desviados | 100 % de los eventos, dentro de la autonomía | NE-03 |
 | MOE-04 | Tiempo entre un evento crítico y el aviso al operador | ≤ 1 min en el 100 % de los eventos críticos, sin excepciones | NE-02 |
 | MOE-05 | Diferencia entre el gasto de cloro reportado y el real | ≤ ±10 % | NE-04 |

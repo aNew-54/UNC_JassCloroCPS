@@ -14,7 +14,7 @@ package JASS_C4_MoE {
             doc /* Muestras con cloro residual libre >= 0.5 mg/L. Unidad: %. Criterio: 100 % de las muestras del mes. NE-01. */
         }
         attribute <'MOE-02'> pctTiempoCloroEnBanda : Real {
-            doc /* Tiempo con cloro residual libre >= 0.5 mg/L (piso sanitario) y <= 1.0 mg/L (aceptabilidad). Unidad: %. Criterio: 100 % para el piso >= 0.5 mg/L (techo <= 1.0 mg/L: criterio por acordar). NE-03. */
+            doc /* Tiempo con cloro residual libre >= 0.5 mg/L (piso sanitario) y <= 1.0 mg/L (aceptabilidad). Unidad: %. Criterio: 100 % evaluado en el mínimo (>= 0.5 mg/L); límite máximo (<= 1.0 mg/L) por aceptabilidad. NE-03. */
         }
         attribute <'MOE-03'> pctAguaTurbiaDesviada : Real {
             doc /* Ingresos con turbidez > 5 UNT desviados del reservorio. Unidad: %. Criterio: 100 % de los eventos dentro de la autonomía (SUP-02). NE-03. */
@@ -49,7 +49,7 @@ package JASS_C4_MoE {
         require constraint { sistema.pctMuestrasCloroMinimo >= 100.0 }
     }
     requirement <'CA-02'> criterioMoe02 : CriterioMoE {
-        doc /* MOE-02 = 100 % (piso >= 0.5 mg/L; techo <= 1.0 mg/L por acordar) */
+        doc /* MOE-02 = 100 % evaluado en el mínimo (>= 0.5 mg/L); límite máximo (<= 1.0 mg/L) por aceptabilidad */
         require constraint { sistema.pctTiempoCloroEnBanda >= 100.0 }
     }
     requirement <'CA-03'> criterioMoe03 : CriterioMoE {
@@ -57,7 +57,7 @@ package JASS_C4_MoE {
         require constraint { sistema.pctAguaTurbiaDesviada >= 100.0 }
     }
     requirement <'CA-04'> criterioMoe04 : CriterioMoE {
-        doc /* MOE-04 <= 1 min (100 % de los eventos críticos, sin excepciones) */
+        doc /* MOE-04 <= 1 min (100 % de los eventos críticos, sin excepciones; apoyado en la regla de detección completa CA-09/MOE-09) */
         require constraint { sistema.minAvisoOperador <= 1.0 }
     }
     requirement <'CA-05'> criterioMoe05 : CriterioMoE {
