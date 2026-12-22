@@ -5,21 +5,22 @@ package JASS_C4_MoE {
     private import JASS_C1_Necesidades::*;
     private import ScalarValues::Real;
     private import JASS_C2_CasosUso::*;
+    private import JASS_C3_Contexto::contextoJASS::*;
 
     // Sistema evaluado: el mismo sistema de C1, sin descomponer, con sus MoE
     // como atributos observables desde fuera.
     part def JASSCloroCPS_Efectividad :> JASSCloroCPS {
         attribute <'MOE-01'> pctMuestrasCloroMinimo : Real {
-            doc /* Muestras con cloro residual libre >= 0.5 mg/L. Unidad: %. Criterio: >= 90 %. NE-01. */
+            doc /* Muestras con cloro residual libre >= 0.5 mg/L. Unidad: %. Criterio: 100 % de las muestras del mes. NE-01. */
         }
         attribute <'MOE-02'> pctTiempoCloroEnBanda : Real {
-            doc /* Tiempo con cloro residual libre entre 0.5 y 1.0 mg/L. Unidad: %. Criterio: >= 90 %. NE-03. */
+            doc /* Tiempo con cloro residual libre >= 0.5 mg/L (piso sanitario) y <= 1.0 mg/L (aceptabilidad). Unidad: %. Criterio: 100 % evaluado en el mínimo (>= 0.5 mg/L); límite máximo (<= 1.0 mg/L) por aceptabilidad. NE-03. */
         }
         attribute <'MOE-03'> pctAguaTurbiaDesviada : Real {
             doc /* Ingresos con turbidez > 5 UNT desviados del reservorio. Unidad: %. Criterio: 100 % de los eventos dentro de la autonomía (SUP-02). NE-03. */
         }
         attribute <'MOE-04'> minAvisoOperador : Real {
-            doc /* Tiempo entre un evento crítico (cloro < 0.5 o > 1.0 mg/L, turbidez > 5 UNT o nivel bajo del reservorio) y el aviso al operador. Unidad: min. Criterio: <= 1 min. NE-02. */
+            doc /* Tiempo entre un evento crítico (cloro < 0.5 o > 1.0 mg/L, turbidez > 5 UNT o nivel bajo del reservorio) y el aviso al operador. Unidad: min. Criterio: <= 1 min en el 100 % de los eventos críticos, sin excepciones. NE-02. */
         }
         attribute <'MOE-05'> pctDifGastoCloro : Real {
             doc /* Diferencia absoluta entre el gasto de cloro reportado y el real. Unidad: %. Criterio: <= 10 %. NE-04. */
@@ -33,6 +34,9 @@ package JASS_C4_MoE {
         attribute <'MOE-08'> pctRegistrosConservados : Real {
             doc /* Registros conservados y sincronizados tras una interrupción. Unidad: %. Criterio: >= 99 % dentro de la autonomía (SUP-02, SUP-03). NE-07. */
         }
+        attribute <'MOE-09'> pctEventosCriticosDetectados : Real {
+            doc /* Eventos críticos detectados y avisados (cero falsos negativos). Unidad: %. Criterio: 100 %. La tasa de falsos positivos y la precisión de los sensores quedan como MoP para Caja Blanca. NE-02. */
+        }
     }
 
     // Criterios de aceptación: cada MoE debe cumplir su valor objetivo.
@@ -41,19 +45,19 @@ package JASS_C4_MoE {
     }
 
     requirement <'CA-01'> criterioMoe01 : CriterioMoE {
-        doc /* MOE-01 >= 90 % */
-        require constraint { sistema.pctMuestrasCloroMinimo >= 90.0 }
+        doc /* MOE-01 = 100 % */
+        require constraint { sistema.pctMuestrasCloroMinimo >= 100.0 }
     }
     requirement <'CA-02'> criterioMoe02 : CriterioMoE {
-        doc /* MOE-02 >= 90 % */
-        require constraint { sistema.pctTiempoCloroEnBanda >= 90.0 }
+        doc /* MOE-02 = 100 % evaluado en el mínimo (>= 0.5 mg/L); límite máximo (<= 1.0 mg/L) por aceptabilidad */
+        require constraint { sistema.pctTiempoCloroEnBanda >= 100.0 }
     }
     requirement <'CA-03'> criterioMoe03 : CriterioMoE {
         doc /* MOE-03 = 100 % (eventos dentro de la autonomía) */
         require constraint { sistema.pctAguaTurbiaDesviada >= 100.0 }
     }
     requirement <'CA-04'> criterioMoe04 : CriterioMoE {
-        doc /* MOE-04 <= 1 min */
+        doc /* MOE-04 <= 1 min (100 % de los eventos críticos, sin excepciones; apoyado en la regla de detección completa CA-09/MOE-09) */
         require constraint { sistema.minAvisoOperador <= 1.0 }
     }
     requirement <'CA-05'> criterioMoe05 : CriterioMoE {
@@ -72,6 +76,10 @@ package JASS_C4_MoE {
         doc /* MOE-08 >= 99 % (interrupciones dentro de la autonomía) */
         require constraint { sistema.pctRegistrosConservados >= 99.0 }
     }
+    requirement <'CA-09'> criterioMoe09 : CriterioMoE {
+        doc /* MOE-09 = 100 % (cero falsos negativos) */
+        require constraint { sistema.pctEventosCriticosDetectados >= 100.0 }
+    }
 
     // ===== Trazabilidad (06_trazabilidad/Matriz_Trazabilidad.md) =====
 
@@ -84,44 +92,35 @@ package JASS_C4_MoE {
     dependency from criterioMoe06 to registrosTrazables;
     dependency from criterioMoe07 to indicadoresConsolidados;
     dependency from criterioMoe08 to continuidadSinPerdida;
+    dependency from criterioMoe09 to avisoOportuno;
 
     // Caso de uso (C2) -> necesidad que satisface (C1)
-    dependency from DosificarCloroSegunCaudal to cloroEnRango;
-    dependency from DosificarCloroSegunCaudal to aguaSegura;
+    dependency from DosificarCloroSegunCaudal to cloroEnRango, aguaSegura;
     dependency from DesviarAguaTurbia to aguaSegura;
-    dependency from GestionarAlertasCriticas to avisoOportuno;
-    dependency from GestionarAlertasCriticas to registrosTrazables;
+    dependency from GestionarAlertasCriticas to avisoOportuno, registrosTrazables;
     dependency from ConsultarEstadoReservorio to avisoOportuno;
     dependency from ConsultarConsumoYGastoCloro to consumoYGastoCloro;
-    dependency from MonitorearCumplimientoSanitario to registrosTrazables;
-    dependency from MonitorearCumplimientoSanitario to indicadoresConsolidados;
+    dependency from MonitorearCumplimientoSanitario to registrosTrazables, indicadoresConsolidados;
     dependency from GestionarContinuidadOperativa to continuidadSinPerdida;
 
     // Flujo de contexto (C3) -> necesidad que atiende (C1)
-    dependency from JASS_C3_Contexto::contextoJASS::fl01_ingresoAguaCruda to cloroEnRango;
-    dependency from JASS_C3_Contexto::contextoJASS::fl01_ingresoAguaCruda to avisoOportuno;
-    dependency from JASS_C3_Contexto::contextoJASS::fl02_suministroCloro to cloroEnRango;
-    dependency from JASS_C3_Contexto::contextoJASS::fl02_suministroCloro to consumoYGastoCloro;
-    dependency from JASS_C3_Contexto::contextoJASS::fl03_entregaAguaClorada to cloroEnRango;
-    dependency from JASS_C3_Contexto::contextoJASS::fl03_entregaAguaClorada to aguaSegura;
-    dependency from JASS_C3_Contexto::contextoJASS::fl04_distribucionUsuarios to aguaSegura;
-    dependency from JASS_C3_Contexto::contextoJASS::fl05_energiaSolar to continuidadSinPerdida;
-    dependency from JASS_C3_Contexto::contextoJASS::fl06_accionesOperador to cloroEnRango;
-    dependency from JASS_C3_Contexto::contextoJASS::fl06_accionesOperador to avisoOportuno;
-    dependency from JASS_C3_Contexto::contextoJASS::fl07_consultaConsejo to consumoYGastoCloro;
-    dependency from JASS_C3_Contexto::contextoJASS::fl08_consultaSalud to registrosTrazables;
-    dependency from JASS_C3_Contexto::contextoJASS::fl09_consultaATM to indicadoresConsolidados;
-    dependency from JASS_C3_Contexto::contextoJASS::fl10_consultaSoporte to continuidadSinPerdida;
-    dependency from JASS_C3_Contexto::contextoJASS::fl11_alertasYEstadoOperador to avisoOportuno;
-    dependency from JASS_C3_Contexto::contextoJASS::fl12_reportesConsejo to consumoYGastoCloro;
-    dependency from JASS_C3_Contexto::contextoJASS::fl13_avisosEHistoricosSalud to registrosTrazables;
-    dependency from JASS_C3_Contexto::contextoJASS::fl14_indicadoresATM to indicadoresConsolidados;
-    dependency from JASS_C3_Contexto::contextoJASS::fl15_diagnosticoSoporte to continuidadSinPerdida;
-    dependency from JASS_C3_Contexto::contextoJASS::fl16a_transmisionDatos to avisoOportuno;
-    dependency from JASS_C3_Contexto::contextoJASS::fl16a_transmisionDatos to registrosTrazables;
-    dependency from JASS_C3_Contexto::contextoJASS::fl16a_transmisionDatos to indicadoresConsolidados;
-    dependency from JASS_C3_Contexto::contextoJASS::fl16a_transmisionDatos to continuidadSinPerdida;
-    dependency from JASS_C3_Contexto::contextoJASS::fl16b_confirmacionEnlace to continuidadSinPerdida;
+    dependency from fl01_ingresoAguaCruda to cloroEnRango, avisoOportuno;
+    dependency from fl02_suministroCloro to cloroEnRango, consumoYGastoCloro;
+    dependency from fl03_entregaAguaClorada to cloroEnRango, aguaSegura;
+    dependency from fl04_distribucionUsuarios to aguaSegura;
+    dependency from fl05_energiaSolar to continuidadSinPerdida;
+    dependency from fl06_accionesOperador to cloroEnRango, avisoOportuno;
+    dependency from fl07_consultaConsejo to consumoYGastoCloro;
+    dependency from fl08_consultaSalud to registrosTrazables;
+    dependency from fl09_consultaATM to indicadoresConsolidados;
+    dependency from fl10_consultaSoporte to continuidadSinPerdida;
+    dependency from fl11_alertasYEstadoOperador to avisoOportuno;
+    dependency from fl12_reportesConsejo to consumoYGastoCloro;
+    dependency from fl13_avisosEHistoricosSalud to registrosTrazables;
+    dependency from fl14_indicadoresATM to indicadoresConsolidados;
+    dependency from fl15_diagnosticoSoporte to continuidadSinPerdida;
+    dependency from fl16a_transmisionDatos to avisoOportuno, registrosTrazables, indicadoresConsolidados, continuidadSinPerdida;
+    dependency from fl16b_confirmacionEnlace to continuidadSinPerdida;
 
     // Vista de las MoE (exportar a 08_exportaciones/C4_Vista_MoE.png)
     view VistaMoE {
