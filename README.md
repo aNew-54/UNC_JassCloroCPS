@@ -23,7 +23,7 @@ Asegurar que el agua que distribuye la JASS mantenga de forma continua un cloro 
 | [`02_caja_blanca/`](02_caja_blanca/) | Caja Blanca: W1, requisitos del sistema | En curso |
 | `03_solucion/` | Solución | Pendiente; la carpeta se creará al llegar a esta fase |
 
-La versión entregada de la Unidad 1, con la estructura de carpetas original, está en la etiqueta [`entrega-unidad-1`](https://github.com/aNew-54/UNC_JassCloroCPS/tree/entrega-unidad-1).
+La versión entregada de la Unidad 1, con la estructura de carpetas original, está en la etiqueta [`caja-negra-unidad-1`](https://github.com/aNew-54/UNC_JassCloroCPS/tree/caja-negra-unidad-1).
 
 ## 6. Equipo
 
